@@ -14,6 +14,7 @@
   .secure{font-size:12px;font-weight:600;color:#1A7F4B;margin-top:2px}
   main{max-width:1000px;margin:0 auto;padding:24px 16px 60px;display:flex;flex-wrap:wrap-reverse;gap:24px;align-items:flex-start}
   .col{flex:1 1 520px;min-width:0}
+  body.paying main{flex-wrap:wrap}
   .side{flex:1 1 300px;min-width:0}
   .card{background:#fff;border-radius:16px;padding:22px;margin-bottom:16px}
   h2{margin:0 0 14px;font-size:18px;font-weight:800;color:#102F46}
@@ -349,7 +350,9 @@ fbq('track', 'InitiateCheckout', { currency: 'BRL' });
     // nos ups e na tela final, o resumo do pedido some e fica só a oferta
     document.querySelector('aside.side').style.display = (upsellMode || id === 'ok') ? 'none' : '';
     $('pixTitle').textContent = upsellMode ? 'Pague o PIX desta oferta' : 'Pague com PIX para finalizar';
-    $(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // ao trocar de tela, mostra a tela nova no topo (no celular, o PIX/up aparece antes do resumo)
+    document.body.classList.toggle('paying', id !== 'form');
+    window.scrollTo(0, 0);
   }
   // onPaid: o que fazer quando cair. onSkip: se existir, mostra o botão de pular (usado nos ups).
   function showPix(d, onPaid, onSkip) {
