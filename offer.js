@@ -68,7 +68,18 @@
     '.cfo-row select{font:inherit;font-size:14px;padding:10px 8px;border:1.5px solid #C9D4DC;border-radius:10px;background:#fff;color:#13202B;width:100%;min-width:0}' +
     '.cfo-row select.bad{border-color:#C0392B;box-shadow:0 0 0 3px #F8D7D3}' +
     '.cfo-switch{align-self:center;background:none;border:0;color:#102F46;font:700 14px Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:6px 10px}' +
-    '@media (max-width:420px){.cfo-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cfo-row span{grid-column:span 2}}';
+    '@media (max-width:480px){' +
+      '.cfo-card{padding:12px}' +
+      '.cfo-top{flex-wrap:wrap;gap:10px}' +
+      '.cfo-img,.cfo-img img{width:44px;height:44px}' +
+      '.cfo-mid{flex:1 1 0}' +
+      '.cfo-name{font-size:15px}' +
+      '.cfo-price{flex-basis:100%;display:flex;align-items:baseline;gap:8px;padding-left:54px;text-align:left}' +
+      '.cfo-now{font-size:20px}' +
+      '.cfo-row{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:6px}' +
+      '.cfo-row span{grid-column:span 2}' +
+      '.cfo-row select{font-size:13px;padding:9px 6px}' +
+    '}';
 
   function injectCss() {
     if (document.getElementById('cfo-css')) return;
