@@ -316,6 +316,31 @@ fbq('track', 'InitiateCheckout', { currency: 'BRL' });
     try { if (window.fbq) fbq('track', ev, data || {}, eventId ? { eventID: String(eventId) } : undefined); } catch (e) {}
   }
 
+  // ---------- QR Code ----------
+  // Usa a imagem da Velani; se vier em base64 sem prefixo, ajusta; se não carregar, desenha a partir do copia e cola.
+  function drawQr(code) {
+    var img = $('qr');
+    var box = $('qrBox');
+    if (!box) { box = document.createElement('div'); box.id = 'qrBox'; box.style.cssText = 'width:240px;height:240px;margin:0 auto;padding:8px;background:#fff;border:1px solid #E1E8ED;border-radius:12px;box-sizing:content-box'; img.parentNode.insertBefore(box, img); }
+    img.style.display = 'none';
+    box.innerHTML = '';
+    function go() { try { new QRCode(box, { text: code, width: 240, height: 240, correctLevel: QRCode.CorrectLevel.M }); } catch (e) {} }
+    if (window.QRCode) return go();
+    var sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    sc.onload = go;
+    document.head.appendChild(sc);
+  }
+  function showQr(src, code) {
+    var img = $('qr');
+    var box = $('qrBox'); if (box) box.remove();
+    img.style.display = '';
+    src = String(src || '');
+    if (src && !/^(https?:|data:)/.test(src)) src = 'data:image/png;base64,' + src;
+    img.onerror = function () { drawQr(code); };
+    if (src) img.src = src; else drawQr(code);
+  }
+
   // ---------- PIX ----------
   var timer = null;
   var upsellMode = false;
@@ -330,7 +355,7 @@ fbq('track', 'InitiateCheckout', { currency: 'BRL' });
   function showPix(d, onPaid, onSkip) {
     picker.lock(); $('bump').disabled = true;
     EXTRA.forEach(function (e) { $(e.id).disabled = true; }); render();
-    $('qr').src = d.pixQrCodeImage;
+    showQr(d.pixQrCodeImage, d.pixQrCode);
     $('code').textContent = d.pixQrCode;
     $('waitTxt').textContent = 'Aguardando pagamento…';
     $('copy').onclick = function () {
