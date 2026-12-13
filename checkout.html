@@ -102,8 +102,6 @@ fbq('track', 'InitiateCheckout', { currency: 'BRL' });
     <h2 style="margin-top:22px">3. Pagamento</h2>
     <p class="muted" style="margin:0 0 14px">PIX com aprovação na hora. O QR Code vale por 30 minutos.</p>
 
-    <button class="btn" id="go" type="submit" style="margin-bottom:16px">Gerar PIX</button>
-
     <div class="bump" id="bumpBox">
       <div class="bumpTag">OFERTA ÚNICA · SÓ NESTA TELA</div>
       <label class="bumpRow" for="bump">
@@ -129,6 +127,7 @@ fbq('track', 'InitiateCheckout', { currency: 'BRL' });
       </label>
     </div>
 
+    <button class="btn" id="go" type="submit">Gerar PIX</button>
   </form>
 
   <div id="pix" class="card">
